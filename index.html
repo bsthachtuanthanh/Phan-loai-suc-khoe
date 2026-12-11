@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân loại sức khoẻ · Khoa Khám Bệnh, BV đa khoa Tân Bình</title>
+<meta name="theme-color" content="#0c5d55">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <div class="logo"><img src="assets/img/logo.png" alt="Khoa Khám Bệnh, Bệnh viện đa khoa Tân Bình"></div>
+    <div class="who"><b data-cfg="name"></b><span data-cfg="unit"></span>
+      <div class="tools"><button id="fsMinus" aria-label="Giảm cỡ chữ">A−</button><button id="fsPlus" aria-label="Tăng cỡ chữ">A+</button><button id="themeBtn" aria-label="Đổi giao diện sáng tối">Sáng/Tối</button></div></div>
+  </div>
+  <div class="wrap"><section class="hero">
+    <h1>Phân loại sức khoẻ</h1>
+    <p>Nhập mã ICD-10 hoặc tên bệnh để xem phân loại sức khoẻ, chấm nhanh thể lực, huyết áp, mạch, BMI và lập phiếu khám.</p>
+    <div class="stats"><span>102 nhóm bệnh QĐ 1613</span><span>15.843 mã ICD-10</span><span>13 cơ quan, bộ máy</span></div>
+  </section></div>
+</header>
+<main>
+  <div class="panel">
+    <details class="src"><summary>Nguồn dữ liệu và lưu ý</summary>
+      <p>Phân loại I–V: <span data-cfg="sourceHealth"></span>. Mã ICD-10: <span data-cfg="sourceICD"></span>.</p>
+      <p>Văn bản gốc của QĐ 1613 không ghi mã ICD. Mã ICD gắn với từng nhóm phân loại là mã gợi ý để liên kết, cần bác sĩ rà soát.</p>
+    </details>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tb1" aria-selected="true">Tra cứu bệnh</button>
+      <button role="tab" id="tb2" aria-selected="false">Chấm thể lực</button>
+      <button role="tab" id="tb3" aria-selected="false">Phiếu khám <span id="phCount"></span></button>
+    </div>
+
+    <div id="tabSearch">
+      <div class="sbox"><input id="q" type="search" placeholder="Nhập mã ICD hoặc tên bệnh" autocomplete="off" autofocus aria-label="Tìm mã ICD hoặc tên bệnh"><div id="sug" hidden role="listbox"></div></div>
+      <div class="examples" id="examples"><span>Thử:</span>
+        <button data-q="E11">E11</button><button data-q="tăng huyết áp">tăng huyết áp</button><button data-q="hen">hen</button><button data-q="viêm phổi">viêm phổi</button><button data-q="K29">K29</button><button data-q="trĩ">trĩ</button></div>
+      <div class="filters" id="f"><span>Lọc theo loại:</span></div>
+      <div id="count"></div>
+      <div id="list"></div>
+    </div>
+
+    <div id="tabCalc" hidden>
+      <div class="grid">
+        <div><label for="c_obj">Đối tượng</label><select id="c_obj"><option value="W">Người lao động (nghề, công việc)</option><option value="S">Học sinh, sinh viên (ĐH, TH chuyên nghiệp, dạy nghề)</option></select></div>
+        <div><label for="c_sex">Giới</label><select id="c_sex"><option value="M">Nam</option><option value="F">Nữ</option></select></div>
+        <div><label for="c_age">Tuổi</label><input id="c_age" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="c_h">Chiều cao (cm)</label><input id="c_h" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="c_w">Cân nặng (kg)</label><input id="c_w" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="c_c">Vòng ngực (cm)</label><input id="c_c" type="number" step="0.1" inputmode="decimal"></div>
+        <div><label for="c_sys">Huyết áp tối đa (mmHg)</label><input id="c_sys" type="number" inputmode="numeric"></div>
+        <div><label for="c_dia">Huyết áp tối thiểu (mmHg)</label><input id="c_dia" type="number" inputmode="numeric"></div>
+        <div><label for="c_p">Mạch (lần/phút)</label><input id="c_p" type="number" inputmode="numeric"></div>
+      </div>
+      <div id="c_out"></div>
+      <div class="warn">Vòng ngực trung bình = (vòng ngực hít vào gắng sức + thở ra gắng sức) / 2, hoặc chiều cao / 2 (Phụ lục 1). QĐ 1613 không có tiêu chuẩn vòng bụng nên trang không phân loại chỉ số này. Số đo thập phân được làm tròn theo Phụ lục 1.</div>
+      <details class="batch"><summary>Chấm hàng loạt từ bảng Excel/CSV</summary>
+        <p style="font-size:.88rem">Thứ tự cột: Họ tên, Giới, Tuổi, Đối tượng (Lao động hoặc Học sinh), Chiều cao, Cân nặng, Vòng ngực, HA tối đa, HA tối thiểu, Mạch. Có thể sao chép trực tiếp từ Excel rồi dán vào ô dưới.</p>
+        <textarea id="bIn" placeholder="Dán dữ liệu vào đây"></textarea>
+        <div class="row"><button class="btn" id="bRun">Chấm</button><label class="btn alt" style="margin:0;cursor:pointer">Chọn file CSV<input id="bFile" type="file" accept=".csv,.txt" hidden></label><button class="btn alt" id="bSample">Tải file mẫu</button></div>
+        <div id="bOut"></div>
+      </details>
+    </div>
+
+    <div id="tabPhieu" hidden><div id="phBody"></div></div>
+  </div>
+</main>
+<div class="foot">
+  <div class="author"><img src="assets/img/icon-192.png" alt=""><div><b data-cfg="name"></b><span data-cfg="unit"></span> · <span data-cfg="slogan"></span></div></div>
+  <p>Loại sức khoẻ chung của một người là loại thấp nhất trong 13 chỉ số (thể lực, mắt, tai mũi họng, răng hàm mặt, tâm thần – thần kinh, tuần hoàn, hô hấp, tiêu hoá, tiết niệu – sinh dục, hệ vận động, ngoài da – hoa liễu, nội tiết – chuyển hoá, u các loại). Công cụ chỉ để tham khảo, không thay thế kết luận của hội đồng khám sức khoẻ.</p>
+  <p>Phiên bản <span data-cfg="version"></span> · Dữ liệu cập nhật <span data-cfg="dataDate"></span> <a id="fbLink" hidden>· Báo lỗi dữ liệu</a></p>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="data/qd1613.js"></script>
+<script src="data/synonyms.js"></script>
+<script src="data/icd10.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/phieu.js"></script>
+<script src="assets/js/calc.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
